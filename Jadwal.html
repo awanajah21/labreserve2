@@ -57,15 +57,21 @@
         background-color: #374151;
         color: #ffffff;
       }
+      /* Perbaikan Tabel */
+      .table-compact td,
+      .table-compact th {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
     </style>
   </head>
   <body
     class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
-    <div class="layout-grid">
+    <div class="flex h-screen layout-grid">
       <aside
-        class="sidebar sidebar-menu flex-shrink-0 bg-sidebar-light dark:bg-background-dark border-r border-gray-200 dark:border-gray-700 p-4 pt-6 overflow-y-auto">
+        class="w-64 flex-shrink-0 bg-sidebar-light dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-y-auto">
         <div
-          class="h-16 flex items-center px-6 gap-3 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+          class="h-16 flex items-center px-6 gap-3 border-b border-slate-200 dark:border-slate-800">
           <div class="text-primary size-7">
             <svg
               fill="none"
@@ -78,7 +84,7 @@
                 fill-rule="evenodd"></path>
             </svg>
           </div>
-          <h1 class="text-xl font-bold text-gray-900 dark:text-white">
+          <h1 class="text-xl font-bold text-slate-900 dark:text-white">
             LabReserve
           </h1>
         </div>
@@ -86,31 +92,39 @@
           <ul class="space-y-2">
             <li>
               <a
-                href="home.html"
-                class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary">
+                class="flex items-center gap-3 px-4 py-2 rounded text-slate-600 dark:text-slate-400 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-primary dark:hover:text-primary"
+                href="home.html">
                 <span class="material-symbols-outlined">dashboard</span>Home</a
               >
             </li>
             <li>
               <a
-                href="RoomList.html"
-                class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary">
+                class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary"
+                href="RoomList.html">
                 <span class="material-symbols-outlined">event_available</span
                 >Availability</a
               >
             </li>
-            <li>
+            <!-- <li>
               <a
                 href="Jadwal.html"
                 class="active-link flex items-center gap-3 px-4 py-2 text-sm rounded-lg bg-primary/10 dark:bg-primary/20 text-primary font-semibold">
                 <span class="material-symbols-outlined">schedule</span>Room
                 Usage</a
               >
+            </li> -->
+            <li>
+              <a
+                href="Jadwal.html"
+                class="active-link flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary">
+                <span class="material-symbols-outlined">schedule</span>Room
+                Usage</a
+              >
             </li>
             <li>
               <a
-                href="Admin.html"
-                class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary">
+                class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary dark:hover:text-primary"
+                href="Admin.html">
                 <span class="material-symbols-outlined">group</span>Users</a
               >
             </li>
@@ -119,13 +133,12 @@
       </aside>
       <div class="flex-1 flex flex-col">
         <header
-          class="h-16 flex items-center justify-end px-6 gap-4 bg-white dark:bg-background-dark/80 border-b border-gray-200 dark:border-gray-700/50 flex-shrink-0">
+          class="h-16 flex items-center justify-end px-6 gap-4 bg-white dark:bg-background-dark/80 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
           <button
-            class="relative p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+            class="relative p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
+            <span class="material-symbols-outlined">notifications</span>
             <span
-              class="material-symbols-outlined text-gray-600 dark:text-gray-300"
-              >notifications</span
-            >
+              class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
           </button>
 
           <div class="relative" id="profile-dropdown-container">
@@ -147,23 +160,23 @@
               tabindex="-1">
               <div class="p-4 border-b border-gray-200 dark:border-gray-700">
                 <p
-                  class="text-sm font-medium text-gray-900 dark:text-white truncate"
+                  class="text-sm font-medium text-slate-900 dark:text-white truncate"
                   id="dropdown-username"></p>
                 <p
-                  class="text-xs text-gray-500 dark:text-gray-400"
+                  class="text-xs text-slate-500 dark:text-slate-400"
                   id="dropdown-role"></p>
               </div>
               <div class="py-1" role="none">
                 <button
                   id="change-photo-btn"
-                  class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  class="block w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"
                   role="menuitem"
                   tabindex="-1">
                   Ubah Foto Profil
                 </button>
                 <button
                   id="logout-btn"
-                  class="block w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-gray-700"
+                  class="block w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-slate-700"
                   role="menuitem"
                   tabindex="-1">
                   Logout
@@ -172,14 +185,17 @@
             </div>
           </div>
         </header>
-        <main class="flex-grow p-8 overflow-y-auto">
+        <main class="flex-1 p-8 overflow-y-auto">
           <div class="mx-auto max-w-7xl">
-            <div class="mb-6">
-              <h1
-                class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+            <div class="mb-8">
+              <h2 class="text-3xl font-bold text-slate-900 dark:text-white">
                 Room Usage Schedule
-              </h1>
+              </h2>
+              <p class="text-slate-500 dark:text-slate-400 mt-1">
+                Review and manage lab usage schedules for the current week.
+              </p>
             </div>
+
             <div class="border-b border-gray-200 dark:border-gray-700">
               <nav aria-label="Tabs" class="-mb-px flex space-x-8">
                 <a
@@ -195,259 +211,261 @@
                 </a>
               </nav>
             </div>
-            <div class="mt-8 flow-root">
-              <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-                <div
-                  class="inline-block min-w-full py-2 align-middle sm:px-6 lg:-px-8">
-                  <div
-                    class="overflow-hidden rounded-lg shadow ring-1 ring-black/5">
-                    <table
-                      class="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
-                      <thead class="bg-gray-50 dark:bg-background-dark">
-                        <tr>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Room
-                          </th>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Monday
-                          </th>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Tuesday
-                          </th>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Wednesday
-                          </th>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Thursday
-                          </th>
-                          <th
-                            class="w-1/6 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
-                            scope="col">
-                            Friday
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody
-                        class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-background-dark/50">
-                        <tr>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                            Computer Lab A101
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >8:00 AM - 10:00 AM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >10:00 AM - 12:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >2:00 PM - 4:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >8:00 AM - 10:00 AM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >1:00 PM - 3:00 PM: Booked</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                            Computer Lab B202
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >9:00 AM - 11:00 AM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >1:00 PM - 3:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >10:00 AM - 12:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >11:00 AM - 1:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >2:00 PM - 4:00 PM: Available</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                            Computer Lab C303
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >10:00 AM - 12:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >2:00 PM - 4:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >11:00 AM - 1:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >12:00 PM - 2:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >3:00 PM - 5:00 PM: Booked</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                            Computer Lab D404
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >11:00 AM - 1:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >3:00 PM - 5:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >12:00 PM - 2:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >1:00 PM - 3:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >4:00 PM - 6:00 PM: Available</span
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                            Computer Lab E505
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >12:00 PM - 2:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >4:00 PM - 6:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >1:00 PM - 3:00 PM: Booked</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
-                              >2:00 PM - 4:00 PM: Available</span
-                            >
-                          </td>
-                          <td
-                            class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 dark:text-gray-300">
-                            <span
-                              class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
-                              >5:00 PM - 7:00 PM: Booked</span
-                            >
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+
+            <div class="mt-8">
+              <div
+                class="overflow-hidden rounded-lg shadow ring-1 ring-black/5 bg-white dark:bg-background-dark/50">
+                <table
+                  class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 table-compact">
+                  <thead class="bg-gray-50 dark:bg-background-dark">
+                    <tr>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 15%">
+                        Room
+                      </th>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 17%">
+                        Monday
+                      </th>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 17%">
+                        Tuesday
+                      </th>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 17%">
+                        Wednesday
+                      </th>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 17%">
+                        Thursday
+                      </th>
+                      <th
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white"
+                        scope="col"
+                        style="width: 17%">
+                        Friday
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-background-dark/50">
+                    <tr>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                        Computer Lab A101
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >8:00 AM - 10:00 AM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >10:00 AM - 12:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >2:00 PM - 4:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >8:00 AM - 10:00 AM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >1:00 PM - 3:00 PM: Booked</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                        Computer Lab B202
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >9:00 AM - 11:00 AM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >1:00 PM - 3:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >10:00 AM - 12:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >11:00 AM - 1:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >2:00 PM - 4:00 PM: Available</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                        Computer Lab C303
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >10:00 AM - 12:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >2:00 PM - 4:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >11:00 AM - 1:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >12:00 PM - 2:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >3:00 PM - 5:00 PM: Booked</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                        Computer Lab D404
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >11:00 AM - 1:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >3:00 PM - 5:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >12:00 PM - 2:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >1:00 PM - 3:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >4:00 PM - 6:00 PM: Available</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                        Computer Lab E505
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >12:00 PM - 2:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >4:00 PM - 6:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >1:00 PM - 3:00 PM: Booked</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300"
+                          >2:00 PM - 4:00 PM: Available</span
+                        >
+                      </td>
+                      <td
+                        class="whitespace-nowrap px-3 py-4 text-xs text-gray-500 dark:text-gray-300">
+                        <span
+                          class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-900/50 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-300"
+                          >5:00 PM - 7:00 PM: Booked</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
